@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Loader2, Mail, GraduationCap } from "lucide-react"
 import Link from "next/link"
+import { getURL } from "@/lib/utils"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
@@ -26,7 +27,7 @@ export default function LoginPage() {
         data: {
           full_name: fullName,
         },
-        emailRedirectTo: `${location.origin}/auth/callback?next=/dashboard`,
+        emailRedirectTo: `${getURL()}auth/callback?next=/dashboard`,
       },
     })
 
